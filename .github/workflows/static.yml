@@ -1,0 +1,36 @@
+name: Публикация книги
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Проверка и распаковка 3183 сканов
+        run: |
+          sha256sum -c sha256sums.txt
+          mkdir site
+          cp index.html site/
+          for zip in scans-*.zip; do unzip -q "$zip" -d site; done
+          test "$(find site/scans -name '*.jpg' | wc -l)" -eq 3183
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
