@@ -3,74 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<script>
+function readPref(name){try{return localStorage.getItem('oldp1-'+name)}catch{return null}}
+function setTheme(night){
+ document.documentElement.dataset.theme=night?'night':'day';
+ document.querySelector('meta[name="theme-color"]').content=night?'#16181b':'#ffffff';
+}
+setTheme(readPref('theme')==='night');
+</script>
 <meta name="description" content="Черновой русский перевод по рукописям ОЛДП. Читайте текст и сверяйте его с оригинальными страницами и миниатюрами.">
 <link rel="icon" href="data:,">
 <title>Библия · По рукописям ОЛДП</title>
 <style>
-:root{--edge:#deddd8;--quiet:#565650;--font:23px;--nav:267px;--top:76px;--serif:Georgia,'Times New Roman',serif;--ui:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:white;color:#000;font:15px/1.45 var(--ui);-webkit-font-smoothing:antialiased}button,input{color:inherit;font:inherit;background:none;border:0;border-radius:0;padding:0}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}button,a{touch-action:manipulation}button,summary{cursor:pointer}button:disabled{opacity:.3;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}svg{display:block;flex:none}button, .row{display:inline-flex;gap:9px;align-items:center;justify-content:center}button{min-height:36px;line-height:1.25}button.soft{border-radius:6px;padding:7px 11px;font-weight:500;font-size:14px}button.soft:not(:disabled):hover,.menu a:hover,.result:hover{background:#f3f2ef}button.dark,button.dark:hover,button.chosen,button.chosen:hover{background:#10100e!important;color:white}button.sq{width:38px;height:38px;flex-shrink:0}button.round{border:1px solid var(--edge);border-radius:50%}
-header{height:var(--top);min-width:310px;z-index:15;position:sticky;top:0;background:white;border-bottom:1px solid var(--edge);padding:0 32px 0 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:17px}.wordmark{font:normal 31px/1 var(--serif);text-decoration:none;letter-spacing:-1.2px}.by{border-left:1px solid #bcbcb9;padding-left:16px;font:14px/1.4 var(--ui);color:var(--quiet)}.tools{display:flex;gap:8px;align-items:center}.tools #size{font:21px/1 var(--serif);letter-spacing:-1px}.tools #compare{padding:11px 17px;margin-left:9px}.bar{height:2px;position:absolute;bottom:-1px;left:0;background:#000;width:0}
-.menu{position:fixed;left:0;top:var(--top);width:var(--nav);height:calc(100dvh - var(--top));border-right:1px solid var(--edge);padding:31px 24px 52px 29px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;z-index:10;background:white}.menu .kicker{margin:10px 0 12px;font-size:11px}.menu .kicker:not(:first-child){margin-top:35px}.menu details{border-bottom:1px solid #e9e8e4}.menu summary{font:20px/1.25 var(--serif);padding:15px 0;display:flex;align-items:center;justify-content:space-between;gap:5px;list-style:none}.menu summary::-webkit-details-marker{display:none}.menu details[open] summary svg{transform:rotate(180deg)}.menu details[open]{padding-bottom:12px}.menu a{font-size:14px;text-decoration:none;color:#454541;display:flex;gap:9px;align-items:baseline;line-height:1.4;padding:9px 9px 9px 12px;border-left:2px solid transparent}.menu a[aria-current]{border-color:black;background:#f4f3f0;color:#000;font-weight:560}.navEnd{border-top:1px solid #bcbcb9;margin-top:46px;padding-top:16px;font-size:13px;color:var(--quiet)}.navEnd button{justify-content:flex-start;text-decoration:underline;text-underline-offset:4px;color:#111}.navEnd p{margin:0}
+:root{
+ color-scheme:light;
+ --paper:#fff;--ink:#000;--active:#10100e;--strong:#252525;
+ --muted:#484844;--quiet:#565650;--line:#858580;--edge:#deddd8;
+ --hover:#f3f2ef;--well:#f6f5f2;--highlight:#f5df97;--selection:#e1dac5;
+ --veil:#fff9;--focus-line:#121212;--backdrop:rgba(27,26,21,.3);
+ --font:23px;--nav:267px;--top:76px;--serif:Georgia,'Times New Roman',serif;--ui:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+ background:var(--paper);
+}
+@media screen{
+ :root[data-theme="night"]{
+  color-scheme:dark;
+  --paper:#16181b;--ink:#eae7df;--active:#ddd9cf;--strong:#acaaa4;
+  --muted:#c2c1bb;--quiet:#b0b0ac;--line:#929594;--edge:#424549;
+  --hover:#2a2d31;--well:#0f1012;--highlight:#634a22;--selection:#494e60;
+  --veil:#101114a8;--focus-line:#fff;--backdrop:rgba(0,0,0,.62);
+ }
+}
+input::placeholder{color:var(--quiet);opacity:1}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 var(--ui);-webkit-font-smoothing:antialiased}button,input{color:inherit;font:inherit;background:none;border:0;border-radius:0;padding:0}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}button,a{touch-action:manipulation}button,summary{cursor:pointer}button:disabled{opacity:.3;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}svg{display:block;flex:none}button, .row{display:inline-flex;gap:9px;align-items:center;justify-content:center}button{min-height:36px;line-height:1.25}button.soft{border-radius:6px;padding:7px 11px;font-weight:500;font-size:14px}button.soft:not(:disabled):hover,.menu a:hover,.result:hover{background:var(--hover)}button.dark,button.dark:hover,button.chosen,button.chosen:hover{background:var(--active)!important;color:var(--paper)}button.sq{width:38px;height:38px;flex-shrink:0}button.round{border:1px solid var(--edge);border-radius:50%}
+header{height:var(--top);min-width:310px;z-index:15;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--edge);padding:0 32px 0 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:17px}.wordmark{font:normal 31px/1 var(--serif);text-decoration:none;letter-spacing:-1.2px}.by{border-left:1px solid var(--edge);padding-left:16px;font:14px/1.4 var(--ui);color:var(--quiet)}.tools{display:flex;gap:8px;align-items:center}.tools #size{font:21px/1 var(--serif);letter-spacing:-1px}.tools #compare{padding:11px 17px;margin-left:9px}.bar{height:2px;position:absolute;bottom:-1px;left:0;background:var(--ink);width:0}
+.menu{position:fixed;left:0;top:var(--top);width:var(--nav);height:calc(100dvh - var(--top));border-right:1px solid var(--edge);padding:31px 24px 52px 29px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;z-index:10;background:var(--paper)}.menu .kicker{margin:10px 0 12px;font-size:11px}.menu .kicker:not(:first-child){margin-top:35px}.menu details{border-bottom:1px solid var(--edge)}.menu summary{font:20px/1.25 var(--serif);padding:15px 0;display:flex;align-items:center;justify-content:space-between;gap:5px;list-style:none}.menu summary::-webkit-details-marker{display:none}.menu details[open] summary svg{transform:rotate(180deg)}.menu details[open]{padding-bottom:12px}.menu a{font-size:14px;text-decoration:none;color:var(--muted);display:flex;gap:9px;align-items:baseline;line-height:1.4;padding:9px 9px 9px 12px;border-left:2px solid transparent}.menu a[aria-current]{border-color:var(--ink);background:var(--hover);color:var(--ink);font-weight:560}.navEnd{border-top:1px solid var(--edge);margin-top:46px;padding-top:16px;font-size:13px;color:var(--quiet)}.navEnd button{justify-content:flex-start;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}.navEnd p{margin:0}
 main{margin-left:var(--nav)}body.shut main{margin-left:0}body.shut .menu{display:none}#shade{display:none}
-#texts{width:100%;padding:58px clamp(36px,7vw,123px) 48px}article,.turn{max-width:780px;margin:auto}article[hidden]{display:none}.kicker{font:600 11.8px/1.6 var(--ui);text-transform:uppercase;letter-spacing:1.72px;color:var(--quiet)}.rubric{display:flex;flex-wrap:wrap;gap:6px 15px;justify-content:space-between;align-items:center}.rubric span{margin:0 9px;color:#989894}.source{font-size:13px;color:#4e4e49;font-variant-numeric:tabular-nums;min-height:30px}.source:hover,.folio:hover{text-decoration:underline;text-underline-offset:3px;color:black}h1,h2{font-family:var(--serif);font-weight:400;line-height:1.1;text-wrap:balance}h1{font-size:clamp(40px,4.4vw,68px);letter-spacing:-.046em;margin:14px 0 34px;padding-bottom:29px;border-bottom:1px solid #222}h2{font-size:33px;letter-spacing:-.8px;margin:.3em 0 .72em}.passage{font:var(--font)/1.62 var(--serif);letter-spacing:.001em;overflow-wrap:break-word}.passage:after{display:block;content:"";clear:both}.leaf{position:relative;scroll-margin-top:calc(var(--top) + 25px)}.passage p{margin:0 0 .87em;orphans:3;widows:3}.passage .carry{margin-bottom:0}.passage .continued{margin-top:0}.folio{position:absolute;top:1px;left:-49px;width:37px;justify-content:center;font:13px/1.4 var(--ui);color:#656560;font-variant-numeric:tabular-nums;border-radius:5px;min-height:32px;z-index:2}.folio.active{color:white;background:black}.passage p:first-of-type::selection,p::selection{background:#e1dac5}figure{display:block;position:relative;margin:0 auto 34px;max-width:100%;z-index:3;break-inside:avoid}figure.tall{width:var(--fig);float:right;margin:6px 0 24px 35px;max-width:44%}.mini{display:block;position:relative;overflow:hidden;line-height:0;min-height:0;width:100%;cursor:zoom-in}.mini img{display:block;position:absolute;max-width:none}.mini:hover{outline:1px solid #888;outline-offset:4px}figcaption{font:12px/1.4 var(--ui);color:#585851;letter-spacing:.15px;text-align:center;margin-top:10px}.mono img{filter:grayscale(1)}.passage .gap{display:inline;font:inherit;min-height:0;min-width:0;border-bottom:1px dotted #777;vertical-align:baseline;white-space:normal}.gap:hover,.gap.selected{color:white;background:black}@media print{.passage .gap{display:inline!important;background:white;color:black}}.explain{font:13px/1.5 var(--ui);color:var(--quiet);margin:30px 0 18px;text-align:left;justify-content:flex-start}.turn{border-top:1px solid #222;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:18px}.turn a{display:flex;align-items:center;gap:15px;text-decoration:none;font:21px/1.3 var(--serif);max-width:48%}.turn .kicker{display:block;font-size:10px;margin-bottom:4px}.turn a:hover div{text-decoration:underline;text-underline-offset:4px}.turn a:last-child{text-align:right;margin-left:auto}
-aside{display:none}body.parallel{--panel:clamp(345px,37vw,780px)}body.parallel main{margin-right:var(--panel)}body.parallel #texts{padding:36px 46px 55px 68px}body.parallel .miniFigure{display:none}body.parallel h1{font-size:clamp(37px,3.4vw,54px)}body.parallel aside{position:fixed;right:0;top:var(--top);width:var(--panel);height:calc(100dvh - var(--top));display:flex;flex-direction:column;align-items:stretch;z-index:12;background:white;border-left:1px solid var(--edge)}.panelhead,.panelbase,.dlgTitle{display:flex;align-items:center;justify-content:space-between;gap:9px}.panelhead{padding:13px 16px 12px 20px}.panelbase{padding:12px 16px;border-top:1px solid var(--edge)}.panelhead b{font-weight:550;font-size:14px}.panelhead small{display:block;line-height:1.45;color:#555;font-size:12px}.panelbase .row{gap:7px;font-size:14px}.panelbase button{min-width:34px;border-radius:5px}.panelbase button:not(:disabled):hover{background:#eee}.scanframe{display:flex;overflow:auto;background:#f6f5f2;flex:1;min-height:0;overscroll-behavior:contain;align-items:flex-start}.scanframe img{margin:auto;flex:none;display:block;max-height:100%;max-width:100%;object-fit:contain;cursor:zoom-in}.scanframe img.zoomed{max-height:none;max-width:none;cursor:zoom-out}.fullscan{position:fixed!important;inset:0!important;width:auto!important;height:100dvh!important;z-index:22!important}.fullscan .panelhead,.fullscan .panelbase{padding-inline:3vw}body.freeze{overflow:hidden}
-dialog{border:1px solid var(--edge);color:black;background:white;padding:28px 31px 32px;max-width:min(590px,95vw);width:100%;border-radius:12px;box-shadow:0 12px 80px #0002;max-height:89dvh;overscroll-behavior:contain}dialog::backdrop{background:rgba(27,26,21,.3)}.dlgTitle{margin-bottom:16px}.dlgTitle h2{margin:0;font-size:31px}.dlgTitle button{margin-right:-8px}dialog p{margin:0 0 .88em}dialog form{margin:0}dialog button.solid{background:black;color:white;min-width:145px;border-radius:6px;padding:9px 20px}#about p{font-size:15px;line-height:1.6}#about a{display:inline-block;margin-bottom:8px}#about .kicker{margin:1.6em 0 .85em}#settings{max-width:min(385px,95vw)}.setting{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--edge);gap:12px}.setting .row{gap:14px}input[type=checkbox]{width:20px;height:20px;accent-color:black}#query{border:1px solid #696969;width:100%;max-width:100%;border-radius:6px;padding:14px;font-size:17px}#search{align-self:start;margin-top:6vh}#found{overflow:auto;max-height:53dvh}.result{display:block;text-align:left;width:100%;padding:16px 4px;border-top:1px solid #ddd}.result small{color:#484844}.result span{font:18px/1.47 var(--serif);display:block;margin-top:6px}#tally{font-size:14px;color:#515150;margin:15px 0 12px}mark{background:#f5df97;color:black}
+#texts{width:100%;padding:58px clamp(36px,7vw,123px) 48px}article,.turn{max-width:780px;margin:auto}article[hidden]{display:none}.kicker{font:600 11.8px/1.6 var(--ui);text-transform:uppercase;letter-spacing:1.72px;color:var(--quiet)}.rubric{display:flex;flex-wrap:wrap;gap:6px 15px;justify-content:space-between;align-items:center}.rubric span{margin:0 9px;color:var(--line)}.source{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:30px}.source:hover,.folio:hover{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}h1,h2{font-family:var(--serif);font-weight:400;line-height:1.1;text-wrap:balance}h1{font-size:clamp(40px,4.4vw,68px);letter-spacing:-.046em;margin:14px 0 34px;padding-bottom:29px;border-bottom:1px solid var(--strong)}h2{font-size:33px;letter-spacing:-.8px;margin:.3em 0 .72em}.passage{font:var(--font)/1.62 var(--serif);letter-spacing:.001em;overflow-wrap:break-word}.passage:after{display:block;content:"";clear:both}.leaf{position:relative;scroll-margin-top:calc(var(--top) + 25px)}.passage p{margin:0 0 .87em;orphans:3;widows:3}.passage .carry{margin-bottom:0}.passage .continued{margin-top:0}.folio{position:absolute;top:1px;left:-49px;width:37px;justify-content:center;font:13px/1.4 var(--ui);color:var(--quiet);font-variant-numeric:tabular-nums;border-radius:5px;min-height:32px;z-index:2}.folio.active{color:var(--paper);background:var(--active)}.passage p:first-of-type::selection,p::selection{background:var(--selection)}figure{display:block;position:relative;margin:0 auto 34px;max-width:100%;z-index:3;break-inside:avoid}figure.tall{width:var(--fig);float:right;margin:6px 0 24px 35px;max-width:44%}.mini{display:block;position:relative;overflow:hidden;line-height:0;min-height:0;width:100%;cursor:zoom-in}.mini img{display:block;position:absolute;max-width:none}.mini:hover{outline:1px solid var(--line);outline-offset:4px}figcaption{font:12px/1.4 var(--ui);color:var(--muted);letter-spacing:.15px;text-align:center;margin-top:10px}.mono img{filter:grayscale(1)}.passage .gap{display:inline;font:inherit;min-height:0;min-width:0;border-bottom:1px dotted var(--line);vertical-align:baseline;white-space:normal}.gap:hover,.gap.selected{color:var(--paper);background:var(--active)}@media print{.passage .gap{display:inline!important;background:var(--paper);color:var(--ink)}}.explain{font:13px/1.5 var(--ui);color:var(--quiet);margin:30px 0 18px;text-align:left;justify-content:flex-start}.turn{border-top:1px solid var(--strong);margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:18px}.turn a{display:flex;align-items:center;gap:15px;text-decoration:none;font:21px/1.3 var(--serif);max-width:48%}.turn .kicker{display:block;font-size:10px;margin-bottom:4px}.turn a:hover div{text-decoration:underline;text-underline-offset:4px}.turn a:last-child{text-align:right;margin-left:auto}
+aside{display:none}body.parallel{--panel:clamp(345px,37vw,780px)}body.parallel main{margin-right:var(--panel)}body.parallel #texts{padding:36px 46px 55px 68px}body.parallel .miniFigure{display:none}body.parallel h1{font-size:clamp(37px,3.4vw,54px)}body.parallel aside{position:fixed;right:0;top:var(--top);width:var(--panel);height:calc(100dvh - var(--top));display:flex;flex-direction:column;align-items:stretch;z-index:12;background:var(--paper);border-left:1px solid var(--edge)}.panelhead,.panelbase,.dlgTitle{display:flex;align-items:center;justify-content:space-between;gap:9px}.panelhead{padding:13px 16px 12px 20px}.panelbase{padding:12px 16px;border-top:1px solid var(--edge)}.panelhead b{font-weight:550;font-size:14px}.panelhead small{display:block;line-height:1.45;color:var(--muted);font-size:12px}.panelbase .row{gap:7px;font-size:14px}.panelbase button{min-width:34px;border-radius:5px}.panelbase button:not(:disabled):hover{background:var(--hover)}.scanframe{display:flex;overflow:auto;background:var(--well);flex:1;min-height:0;overscroll-behavior:contain;align-items:flex-start}.scanframe img{margin:auto;flex:none;display:block;max-height:100%;max-width:100%;object-fit:contain;cursor:zoom-in}.scanframe img.zoomed{max-height:none;max-width:none;cursor:zoom-out}.fullscan{position:fixed!important;inset:0!important;width:auto!important;height:100dvh!important;z-index:22!important}.fullscan .panelhead,.fullscan .panelbase{padding-inline:3vw}body.freeze{overflow:hidden}
+dialog{border:1px solid var(--edge);color:var(--ink);background:var(--paper);padding:28px 31px 32px;max-width:min(590px,95vw);width:100%;border-radius:12px;box-shadow:0 12px 80px #0002;max-height:89dvh;overscroll-behavior:contain}dialog::backdrop{background:var(--backdrop)}.dlgTitle{margin-bottom:16px}.dlgTitle h2{margin:0;font-size:31px}.dlgTitle button{margin-right:-8px}dialog p{margin:0 0 .88em}dialog form{margin:0}dialog button.solid{background:var(--active);color:var(--paper);min-width:145px;border-radius:6px;padding:9px 20px}#about p{font-size:15px;line-height:1.6}#about a{display:inline-block;margin-bottom:8px}#about .kicker{margin:1.6em 0 .85em}#settings{max-width:min(385px,95vw)}.setting{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--edge);gap:12px}.setting .row{gap:14px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}#query{border:1px solid var(--line);width:100%;max-width:100%;border-radius:6px;padding:14px;font-size:17px}#search{align-self:start;margin-top:6vh}#found{overflow:auto;max-height:53dvh}.result{display:block;text-align:left;width:100%;padding:16px 4px;border-top:1px solid var(--edge)}.result small{color:var(--muted)}.result span{font:18px/1.47 var(--serif);display:block;margin-top:6px}#tally{font-size:14px;color:var(--muted);margin:15px 0 12px}mark{background:var(--highlight);color:var(--ink)}
 @media(min-width:1650px){:root{--nav:305px}.menu{padding-inline:36px}}
 @media(max-width:1260px){:root{--nav:241px;--font:22px}.menu{padding:26px 18px 42px 21px}.menu summary{font-size:19px}.by{font-size:13px}body.parallel:not(.shut) .menu{display:none}body.parallel main{margin-left:0}body.parallel.nav-open .menu{display:block;z-index:14;box-shadow:9px 17px 40px #0002}body.parallel.nav-open #shade{display:block;position:fixed;inset:var(--top) 0 0;z-index:9;background:#0002}}
 @media(max-width:920px){:root{--top:63px;--nav:min(84vw,315px)}.menu{display:none;padding:19px 26px 50px}main{margin-left:0}.by{display:none}.brand{gap:10px}.wordmark{font-size:28px}header{padding:0 15px 0 9px;gap:5px}.tools{gap:3px}.tools #compare{margin-left:4px}.tools .soft{padding:7px 9px}body.nav-open .menu{display:block!important;box-shadow:8px 26px 33px #0001}body.nav-open #shade{display:block;position:fixed;top:var(--top);inset-inline:0;bottom:0;z-index:9;background:#0003}#texts{padding:38px 5vw 40px max(60px,8vw)}.menu summary{font-size:21px}body.parallel main{margin-right:0}body.parallel aside{width:100%;z-index:17}body.parallel #texts{padding:38px 5vw 40px max(60px,8vw)}body.parallel .miniFigure{display:block}body.parallel{overflow:hidden}body.parallel .expand{display:none}}
-@media(max-width:640px){:root{--font:20px;--top:60px}header{padding-right:10px}.brand{gap:4px}.wordmark{font-size:24px}.tools{gap:1px}.tools .soft{width:34px;padding:5px}.tools .txt{display:none}.tools #compare{width:39px;height:36px;padding:0}.kicker{font-size:10.5px;letter-spacing:1.25px}.rubric{gap:5px 12px}.source{font-size:12px;min-height:23px}.rubric span{margin:0 4px}#texts,body.parallel #texts{padding:28px 20px 45px}h1{font-size:38px;margin:11px 0 21px;padding-bottom:19px}figure.tall{max-width:min(90%,260px);float:none;margin:0 auto 24px}figure{margin-bottom:23px}.folio{position:static;width:auto;min-height:0;display:inline-flex;float:left;line-height:1.3;padding:2px 6px;margin:6px 8px 2px 0;font-size:12px;color:#131313;border:1px solid #ccc;border-radius:4px}.passage{line-height:1.59}.passage p{margin-bottom:.92em}.turn{gap:8px;margin-top:23px}.turn a{font-size:17px;gap:5px}.turn svg{width:16px}.turn .kicker{font-size:9px}dialog{padding:21px 20px}.panelhead{padding:9px 11px}.panelbase{padding:9px 10px}.panelbase .row{gap:3px}.panelbase button{min-width:32px}.panelhead b{font-size:13px}}
-.boundary{font:14px/1.56 var(--ui);color:var(--quiet);margin:1.3em 0 0;padding:1em 0;border-top:1px solid var(--edge)}.boundary summary{font-weight:550;color:#222}.boundary[open] summary{margin-bottom:.55em}
-@media print{@page{margin:18mm}header,aside,.menu,.tools,.turn,#shade,dialog,.explain,.boundary{display:none!important}body,body.parallel{overflow:visible!important}main,body.parallel main{margin:0}#texts,body.parallel #texts{padding:0!important}article,article[hidden]{display:block!important;break-before:page}article:first-child{break-before:auto}h1{font-size:29pt;break-after:avoid;margin:6pt 0 15pt;padding-bottom:12pt}figure.tall{max-width:35%;float:right}.miniFigure,body.parallel .miniFigure{display:block;max-height:50mm;margin-bottom:14pt}figure:not(.tall){max-width:94mm}.passage{font-size:13pt;line-height:1.48}.folio{position:static;float:left;width:auto;min-height:0;margin:2pt 7pt 1pt 0;font-size:9pt;border:0}.folio.active{color:black;background:white}mark{background:none}.source svg{display:none}.rubric:after{content:"Черновой перевод · ОЛДП";font-size:9pt}.source{font-size:9pt}body.freeze{overflow:visible}}
-figure[hidden]{display:none!important} .leaf p:first-of-type:last-child{orphans:2}.tools #compare[aria-pressed="true"]{outline:1px solid #000;outline-offset:2px} .fullscan .scanframe img:not(.zoomed){height:100%;width:auto} .passage p{font-variant-numeric:oldstyle-nums}.openings{display:flex;justify-content:center;align-items:center;gap:4%;break-inside:avoid}.openings .miniFigure{margin:0 0 26px;float:none;max-width:52%}.openings .miniFigure:first-child{max-width:42%}.miniFigure[hidden]{display:none!important}@media print{.openings .miniFigure{max-height:none;max-width:37mm}}
+@media(max-width:640px){:root{--font:20px;--top:60px}header{padding-right:10px}.brand{gap:4px}.wordmark{font-size:24px}.tools{gap:1px}.tools .soft{width:34px;padding:5px}.tools .txt{display:none}.tools #compare{width:39px;height:36px;padding:0}.kicker{font-size:10.5px;letter-spacing:1.25px}.rubric{gap:5px 12px}.source{font-size:12px;min-height:23px}.rubric span{margin:0 4px}#texts,body.parallel #texts{padding:28px 20px 45px}h1{font-size:38px;margin:11px 0 21px;padding-bottom:19px}figure.tall{max-width:min(90%,260px);float:none;margin:0 auto 24px}figure{margin-bottom:23px}.folio{position:static;width:auto;min-height:0;display:inline-flex;float:left;line-height:1.3;padding:2px 6px;margin:6px 8px 2px 0;font-size:12px;color:var(--ink);border:1px solid var(--edge);border-radius:4px}.passage{line-height:1.59}.passage p{margin-bottom:.92em}.turn{gap:8px;margin-top:23px}.turn a{font-size:17px;gap:5px}.turn svg{width:16px}.turn .kicker{font-size:9px}dialog{padding:21px 20px}.panelhead{padding:9px 11px}.panelbase{padding:9px 10px}.panelbase .row{gap:3px}.panelbase button{min-width:32px}.panelhead b{font-size:13px}}
+.boundary{font:14px/1.56 var(--ui);color:var(--quiet);margin:1.3em 0 0;padding:1em 0;border-top:1px solid var(--edge)}.boundary summary{font-weight:550;color:var(--strong)}.boundary[open] summary{margin-bottom:.55em}
+@media print{@page{margin:18mm}header,aside,.menu,.tools,.turn,#shade,dialog,.explain,.boundary{display:none!important}body,body.parallel{overflow:visible!important}main,body.parallel main{margin:0}#texts,body.parallel #texts{padding:0!important}article,article[hidden]{display:block!important;break-before:page}article:first-child{break-before:auto}h1{font-size:29pt;break-after:avoid;margin:6pt 0 15pt;padding-bottom:12pt}figure.tall{max-width:35%;float:right}.miniFigure,body.parallel .miniFigure{display:block;max-height:50mm;margin-bottom:14pt}figure:not(.tall){max-width:94mm}.passage{font-size:13pt;line-height:1.48}.folio{position:static;float:left;width:auto;min-height:0;margin:2pt 7pt 1pt 0;font-size:9pt;border:0}.folio.active{color:var(--ink);background:var(--paper)}mark{background:none}.source svg{display:none}.rubric:after{content:"Черновой перевод · ОЛДП";font-size:9pt}.source{font-size:9pt}body.freeze{overflow:visible}}
+figure[hidden]{display:none!important} .leaf p:first-of-type:last-child{orphans:2}.tools #compare[aria-pressed="true"]{outline:1px solid var(--ink);outline-offset:2px} .fullscan .scanframe img:not(.zoomed){height:100%;width:auto} .passage p{font-variant-numeric:oldstyle-nums}.openings{display:flex;justify-content:center;align-items:center;gap:4%;break-inside:avoid}.openings .miniFigure{margin:0 0 26px;float:none;max-width:52%}.openings .miniFigure:first-child{max-width:42%}.miniFigure[hidden]{display:none!important}@media print{.openings .miniFigure{max-height:none;max-width:37mm}}
 #gaps{padding:12px 0;border-block:1px solid var(--edge);margin:0 0 1em}
 #gaps summary{font-weight:550}
 #gaps p{margin-top:9px;color:var(--quiet)}
 #gaps .pageLinks{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 15px}
 #gaps .pageLinks:last-child{margin-bottom:0}
 #about #gaps a{display:inline-grid;place-items:center;min-width:42px;min-height:40px;margin:0;text-decoration:none;border:1px solid var(--edge);border-radius:5px;font-variant-numeric:tabular-nums}
-#about #gaps a:hover,#about #gaps a:focus-visible{background:black;color:white}
+#about #gaps a:hover,#about #gaps a:focus-visible{background:var(--active);color:var(--paper)}
 #lines[hidden],body.lineMode #texts,.onlyDoubt .verseRow:not(.doubt){display:none!important}
 #lines{padding:39px clamp(28px,5vw,104px) 70px;max-width:1100px;margin:auto}
 #lines .lineTop,#lineEntry,.lineFoot,.lineToggles,.rowLabel{display:flex;flex-wrap:wrap;align-items:center;gap:9px 18px;justify-content:space-between}
 #lineEntry{max-width:780px;margin:0 auto 26px;padding:2px 0 13px;border-bottom:1px solid var(--edge);font-size:14px}
 #lineEntry a,#lineNav{font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 #lineEntry a:hover,#lineNav:hover,.lineFoot a:hover{text-decoration:underline}
-#lineEntry span,.lineStats,.lineLegend,.rowLabel,.lineNote,.pageNote{color:#52524e;font:14px/1.55 var(--ui)}
-#lineNav{border-bottom:1px solid var(--edge);padding:0 0 17px;margin-bottom:12px;color:#111}
+#lineEntry span,.lineStats,.lineLegend,.rowLabel,.lineNote,.pageNote{color:var(--muted);font:14px/1.55 var(--ui)}
+#lineNav{border-bottom:1px solid var(--edge);padding:0 0 17px;margin-bottom:12px;color:var(--ink)}
 #lines h1{font-size:clamp(34px,4vw,56px);margin:14px 0 16px;padding:0;border:0}
 .lineTop,.lineFoot{font-size:14px}.lineTop a{display:inline-flex;align-items:center;gap:6px}
 .lineStats{margin:0 0 18px;font-variant-numeric:tabular-nums}
-.lineLegend{padding:0 0 15px}.lineLegend summary{color:#111;font-weight:550}
+.lineLegend{padding:0 0 15px}.lineLegend summary{color:var(--ink);font-weight:550}
 .lineLegend p{max-width:75ch;margin:10px 0}
 .issueTools{display:flex;gap:8px 18px;flex-wrap:wrap;padding:3px 0 8px}
 .issueTools label{display:grid;gap:5px;max-width:100%;min-width:0}
-.issueTools select{min-width:0;max-width:100%;padding:8px;background:#fff;border:1px solid #aaa;color:#111;border-radius:4px;font:inherit}
-.lineToggles{margin:2px 0 13px;border-block:1px solid #333;padding:10px 0}
+.issueTools select{min-width:0;max-width:100%;padding:8px;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:4px;font:inherit}
+.lineToggles{margin:2px 0 13px;border-block:1px solid var(--strong);padding:10px 0}
 .lineToggles label,.lineToggles .pageJump{display:flex;align-items:center;gap:8px;font:14px var(--ui)}
-.lineToggles select{font:inherit;padding:8px;background:white;border:1px solid #aaa;color:black;border-radius:4px;max-width:100%}
-.lineToggles input{accent-color:black;width:17px;height:17px;margin:0}
+.lineToggles select{font:inherit;padding:8px;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:4px;max-width:100%}
+.lineToggles input{accent-color:var(--ink);width:17px;height:17px;margin:0}
 .lineToggles button,.lineFoot a{display:inline-flex;align-items:center;gap:8px;font-weight:550;text-decoration:none}
 .pageNote{margin:16px 0 23px}.verseRow{padding:21px 0 24px;border-top:1px solid var(--edge);break-inside:avoid;scroll-margin-top:calc(var(--top) + 10px)}
 .rowLabel{font-size:13px;font-variant-numeric:tabular-nums;margin-bottom:10px}
-.rowLabel a{color:black;font-weight:550;text-decoration:none}.rowLabel a:hover{text-decoration:underline}
-.rowFocus .rowLabel a{background:#111;color:white;padding:2px 6px}
+.rowLabel a{color:var(--ink);font-weight:550;text-decoration:none}.rowLabel a:hover{text-decoration:underline}
+.rowFocus .rowLabel a{background:var(--active);color:var(--paper);padding:2px 6px}
 .strip{display:block;position:relative;overflow:hidden;width:100%;padding:0;min-height:0;cursor:zoom-in}
 .strip img{position:absolute;display:block;max-width:none;height:auto}
 .marginNote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0;font:15px/1.4 var(--ui);overflow-wrap:anywhere}
 .marginCrop{position:relative;overflow:hidden;width:min(144px,100%)}
 .marginCrop img{display:block;position:absolute;max-width:none;height:auto}
-.strip:hover{outline:1px solid #333;outline-offset:3px}
+.strip:hover{outline:1px solid var(--strong);outline-offset:3px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin-top:16px;font:var(--font)/1.42 var(--serif);overflow-wrap:anywhere}
-.pair small{display:block;font:600 10px/1.45 var(--ui);letter-spacing:1.45px;color:#555;text-transform:uppercase;margin-bottom:4px}
+.pair small{display:block;font:600 10px/1.45 var(--ui);letter-spacing:1.45px;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
 .pair .reading{font-family:"Times New Roman",serif}
 .unclear{text-decoration:underline dotted 1.5px;text-underline-offset:.17em;text-decoration-skip-ink:none}
 .unclear.transcription{text-decoration-style:solid}
 .unclear.transcription::after{content:"*";font-size:.82em;vertical-align:super;line-height:0}
-.lineNote{margin:12px 0 0}.lineFoot{padding-top:21px;border-top:1px solid #333}
-.lineFoot span{color:#666}.lineJump{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.lineNote{margin:12px 0 0}.lineFoot{padding-top:21px;border-top:1px solid var(--strong)}
+.lineFoot span{color:var(--quiet)}.lineJump{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
 .lineJump a{padding:5px 11px;border:1px solid var(--edge);border-radius:4px;text-decoration:none;font-size:14px}
-.lineJump a:hover{border-color:#111}.lineJump a[aria-current]{color:white;background:black;border-color:black}
+.lineJump a:hover{border-color:var(--ink)}.lineJump a[aria-current]{color:var(--paper);background:var(--active);border-color:var(--ink)}
 body.parallel #lines{padding-inline:26px}
 body.parallel .pair{grid-template-columns:1fr}
 @media(max-width:760px){#lines,body.parallel #lines{padding:26px 18px 48px}.pair{grid-template-columns:1fr;gap:11px}.lineToggles{justify-content:flex-start}.lineStats,.pageNote,.lineLegend,.lineNote,#lineEntry span{font-size:13px}#lineEntry{margin-bottom:18px}#lines h1{font-size:34px}.rowLabel{gap:5px}.lineToggles .pageJump{max-width:100%}}
@@ -78,8 +105,8 @@ body.parallel .pair{grid-template-columns:1fr}
 /* При сверке на телефоне положение строки привязано к листу, включая масштаб. */
 #paper{position:relative;flex:none;margin:auto;overflow:hidden}
 #paper #original{display:block;width:100%;height:auto;max-width:none;max-height:none;margin:0}
-#markLine{position:absolute;pointer-events:none;outline:1px solid #121212;outline-offset:2px;box-shadow:0 0 0 180vmax #fff9}
-#lens{background:white;border-top:1px solid var(--edge);padding:0 16px 12px}
+#markLine{position:absolute;pointer-events:none;outline:1px solid var(--focus-line);outline-offset:2px;box-shadow:0 0 0 180vmax var(--veil)}
+#lens{background:var(--paper);border-top:1px solid var(--edge);padding:0 16px 12px}
 .lensHead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
 .lensHead b{font-weight:600}
 #fitPage{font-size:14px;min-height:42px;text-decoration:underline;text-underline-offset:3px}
@@ -107,7 +134,7 @@ body.parallel .pair{grid-template-columns:1fr}
  #lines,body.parallel #lines{padding:8px clamp(14px,4vw,26px) calc(78px + env(safe-area-inset-bottom))}
  .lineToggles{justify-content:space-between;padding:3px 0;gap:2px 9px;margin:8px 0 14px}
  .lineToggles input{width:20px;height:20px}
- .lineToggles .pageJump{display:grid;grid-template-columns:minmax(54px,1fr) minmax(0,3fr) minmax(54px,1fr);gap:6px;position:fixed;bottom:0;left:0;right:0;padding:6px 8px max(6px,env(safe-area-inset-bottom));z-index:8;border-top:1px solid var(--edge);background:white}
+ .lineToggles .pageJump{display:grid;grid-template-columns:minmax(54px,1fr) minmax(0,3fr) minmax(54px,1fr);gap:6px;position:fixed;bottom:0;left:0;right:0;padding:6px 8px max(6px,env(safe-area-inset-bottom));z-index:8;border-top:1px solid var(--edge);background:var(--paper)}
  .pageJump>a,.pageJump>span{display:flex;justify-content:center;align-items:center;min-height:44px;text-decoration:none;font-weight:550;white-space:nowrap}
  .pageJump>a{font-size:0}
  .pageJump>a svg{height:23px;width:23px}
@@ -117,13 +144,13 @@ body.parallel .pair{grid-template-columns:1fr}
  .pageNote{margin:14px 0 18px}
  .verseRow{padding:11px 0 19px}
  .rowLabel{margin-bottom:6px;min-height:44px}
- .strip{background:#f8f5ed;scroll-margin:calc(var(--top) + 12px) 0 85px}
+ .strip{background:var(--well);scroll-margin:calc(var(--top) + 12px) 0 85px}
  .pair{margin-top:14px;line-height:1.45;gap:15px}
  .pair small{font-size:11px;letter-spacing:1.3px}
  .lineNote,.lineStats,.pageNote,.lineLegend{font-size:14px;line-height:1.5}
  .lineNote{border-left:2px solid var(--edge);padding-left:11px}
  .lineNote,.pair,.pageNote,.lineLegend,.lineStats{overflow-wrap:anywhere}
- .lineNote,.pageNote,.lineLegend,.lineStats,.rowLabel{color:#41413f}
+ .lineNote,.pageNote,.lineLegend,.lineStats,.rowLabel{color:var(--muted)}
  .turn a,.turn a>div{min-width:0;overflow-wrap:anywhere}
  #texts h1,#lines h1{overflow-wrap:anywhere}
  .folio{min-height:32px;min-width:34px;margin-top:2px;align-items:center}
@@ -162,44 +189,44 @@ body.parallel .pair{grid-template-columns:1fr}
 }
 
 #lineEntry{display:block;margin-bottom:24px;padding:0 0 16px}
-.modes,.wordTabs{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:stretch;border:1px solid #232323;border-radius:7px;overflow:hidden;max-width:540px;background:white}
-#lineEntry .modes a,.modes a,.modes button,.modes b,.wordTabs button{display:flex;justify-content:center;align-items:center;min-height:44px;gap:6px;font:550 14px/1.22 var(--ui);text-decoration:none;padding:6px;color:#111}
-.modes>*+*,.wordTabs>*+*{border-left:1px solid #222}
-.modes button:hover,.modes a:hover,.wordTabs button:hover{background:#f1f1ef}
-.modes b,.wordTabs button[aria-pressed=true]{background:#151515;color:#fff}
+.modes,.wordTabs{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:stretch;border:1px solid var(--strong);border-radius:7px;overflow:hidden;max-width:540px;background:var(--paper)}
+#lineEntry .modes a,.modes a,.modes button,.modes b,.wordTabs button{display:flex;justify-content:center;align-items:center;min-height:44px;gap:6px;font:550 14px/1.22 var(--ui);text-decoration:none;padding:6px;color:var(--ink)}
+.modes>*+*,.wordTabs>*+*{border-left:1px solid var(--strong)}
+.modes button:hover,.modes a:hover,.wordTabs button:hover{background:var(--hover)}
+.modes b,.wordTabs button[aria-pressed=true]{background:var(--active);color:var(--paper)}
 #lines .modes{margin:0 0 24px}
 #wordNav{display:flex;align-items:center;gap:8px;font-size:14px;min-height:42px;font-weight:600;margin-bottom:15px}
 #lineNav{margin-bottom:3px;padding-bottom:6px}
-.checkStatus,.keyNotes,.unread{font:14px/1.5 var(--ui);color:#464646;margin-top:12px}
-.checkStatus{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 10px;font-variant-numeric:tabular-nums;color:#191919}
+.checkStatus,.keyNotes,.unread{font:14px/1.5 var(--ui);color:var(--muted);margin-top:12px}
+.checkStatus{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 10px;font-variant-numeric:tabular-nums;color:var(--ink)}
 .checkStatus+.keyNotes{margin-top:4px}
 .keyNotes u{text-underline-offset:.19em;text-decoration-thickness:1.5px}
 .unread{padding:10px 0;margin:14px 0;border-block:1px solid var(--edge)}
 .gap[data-alt]::after{content:"*";font-size:.82em;vertical-align:super;line-height:0}
 .passage .gap{border:0;text-decoration:underline dotted 1.5px;text-underline-offset:.19em;text-decoration-skip-ink:none}
 .passage .gap[data-alt]{text-decoration-style:solid}
-.parallelRef{display:inline-block;font:500 12px/1.4 var(--ui);color:#575757;vertical-align:super;text-decoration:none;margin-left:4px;padding:1px 5px;border:1px solid var(--edge);border-radius:4px;white-space:nowrap}
-.parallelRef:hover{color:black;border-color:currentColor}
+.parallelRef{display:inline-block;font:500 12px/1.4 var(--ui);color:var(--muted);vertical-align:super;text-decoration:none;margin-left:4px;padding:1px 5px;border:1px solid var(--edge);border-radius:4px;white-space:nowrap}
+.parallelRef:hover{color:var(--ink);border-color:currentColor}
 #evidence{flex:none;max-height:30dvh;padding:14px 18px;overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--edge);font:14px/1.48 var(--ui)}
-#evidence a,.refs a,#wordList section>a,.related button,#toRows{text-decoration:underline;text-decoration-color:#aaa;text-underline-offset:3px}
+#evidence a,.refs a,#wordList section>a,.related button,#toRows{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 #evidence p{margin:5px 0 0}
 #evidence .hand,.quote{font:20px/1.35 "Times New Roman",serif;overflow-wrap:anywhere}
 .related,.refs{display:flex;align-items:center;gap:3px 15px;flex-wrap:wrap}
 .related{margin-top:9px}
-.related small{font:13px var(--ui);color:#525252}
+.related small{font:13px var(--ui);color:var(--muted)}
 .related button{font:18px/1.4 "Times New Roman",serif;min-height:35px}
 #lexicon{max-width:min(650px,96vw);padding-top:18px}
 #lexicon .dlgTitle{margin:0}
-.lookup{background:white;position:sticky;top:-19px;z-index:1;padding:12px 0;border-bottom:1px solid var(--edge)}
-#look{width:100%;font:17px var(--ui);padding:12px;border:1px solid #808080;border-radius:6px;background:white;color:#111}
+.lookup{background:var(--paper);position:sticky;top:-19px;z-index:1;padding:12px 0;border-bottom:1px solid var(--edge)}
+#look{width:100%;font:17px var(--ui);padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
 .wordTabs{grid-template-columns:1fr 1fr;max-width:none;margin-top:9px}
-#wordCount,#wordList p{font:15px/1.5 var(--ui);margin:9px 0;color:#414141}
+#wordCount,#wordList p{font:15px/1.5 var(--ui);margin:9px 0;color:var(--muted)}
 #wordList section{padding:14px 0 12px;border-top:1px solid var(--edge)}
 #wordList h3{font:600 24px/1.3 "Times New Roman",serif;margin:0;overflow-wrap:anywhere}
 #wordList h3 span{font-weight:400}
 #wordList a{font:14px var(--ui);display:inline-flex;align-items:center;min-height:35px}
-#wordList small{color:#505050}
-.quote{padding-left:12px;border-left:2px solid #999;margin:10px 0 5px}
+#wordList small{color:var(--muted)}
+.quote{padding-left:12px;border-left:2px solid var(--line);margin:10px 0 5px}
 #moreWords{width:100%;font-size:15px;border:1px solid var(--edge);border-radius:5px;padding:14px}
 #moreWords[hidden],#evidence[hidden]{display:none}
 @media(max-width:640px){
@@ -216,20 +243,11 @@ body.parallel .pair{grid-template-columns:1fr}
 .passage button.gap{max-width:100%;overflow-wrap:anywhere;hyphens:auto;text-align:inherit}
 .viewSwitches{display:flex;gap:2px 22px;flex-wrap:wrap;align-items:center;margin:6px 0 -7px}
 .viewSwitches label{display:inline-flex;align-items:center;gap:8px;min-height:38px;cursor:pointer;font-size:14px}
-.viewSwitches input{flex:none;accent-color:#111;width:16px;height:16px;margin:0}
+.viewSwitches input{flex:none;accent-color:var(--ink);width:16px;height:16px;margin:0}
 body:not(.withRefs) .parallelRef{display:none}
-.broken,.gloss{font:15px/1.5 var(--ui);letter-spacing:normal;overflow-wrap:anywhere}
-.broken{margin:14px 0 21px;border-left:2px solid #a6a6a1;padding:1px 0 1px 14px;overflow:hidden}
-.broken summary{list-style:none;text-align:left}
-.broken summary::-webkit-details-marker{display:none}
-.broken summary b{font-size:12px;letter-spacing:1px;font-weight:600;text-transform:uppercase}
-.broken summary span{display:block;color:#444;margin:3px 0}
-.broken summary small{color:#444;font:500 14px/1.5 var(--ui);display:inline-flex;align-items:center;gap:7px;list-style:none;cursor:pointer;min-height:31px}
-.broken summary small::before{content:"+";font-size:18px}
-.broken [open] summary small::before{content:"−"}
-.broken p{font:var(--font)/1.52 var(--serif);padding-top:6px;margin-bottom:7px}
+.gloss{font:15px/1.5 var(--ui);letter-spacing:normal;overflow-wrap:anywhere}
 .gloss{margin:-.9em 0 1.2em}
-.gloss div{margin:3px 0 4px;border-left:2px solid #aaa;padding-left:13px}
+.gloss div{margin:3px 0 4px;border-left:2px solid var(--line);padding-left:13px}
 .sourceLine{display:inline-block;font:14px/1.6 var(--ui);padding:6px 0;text-underline-offset:3px}
 .joinsPrior,.joinsNext,.joinsPrior>p:first-of-type,.joinsNext>p:last-of-type{display:inline}
 .joinsPrior>p:first-of-type::before{content:" "}
@@ -240,39 +258,34 @@ body:not(.withRefs) .parallelRef{display:none}
  .viewSwitches{gap:0 13px}
  .viewSwitches label{font-size:13px;min-height:35px;gap:6px}
  .viewSwitches input{width:15px;height:15px}
- .broken{padding-left:11px}
  .gloss{margin-top:-.68em}
- .broken,.gloss{font-size:14px}
- .broken summary small{font-size:13px;min-height:35px}
+ .gloss{font-size:14px}
 }
-@media print{.gloss,.broken summary small,.sourceLine{display:none!important}.broken{break-inside:avoid;border-left:1pt solid #777}.broken p{font-size:13pt}.broken summary{font-size:10pt}}
-.notePin{display:inline-flex;vertical-align:middle;min-height:30px;width:30px;margin:-4px 0 0 1px;color:#515151;border-radius:50%}
-.notePin:hover,.notePin[aria-expanded=true]{background:#eee;color:#000}
+@media print{.gloss,.sourceLine{display:none!important}}
+.notePin{display:inline-flex;vertical-align:middle;min-height:30px;width:30px;margin:-4px 0 0 1px;color:var(--muted);border-radius:50%}
+.notePin:hover,.notePin[aria-expanded=true]{background:var(--hover);color:var(--ink)}
 .gloss[hidden],#savedNav[hidden],#saved[hidden]{display:none}
 .gloss{position:relative;overflow:hidden;text-align:left}
 .gloss div{margin-top:4px}
 .marks{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;padding:8px 0 14px;border-bottom:1px solid var(--edge)}
-#here,#saveStatus{font:14px/1.45 var(--ui);color:#444}
+#here,#saveStatus{font:14px/1.45 var(--ui);color:var(--muted)}
 #saveStatus:empty{display:none}
 #saved{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px}
 #saved a,#saved button,#savedNav{font:500 14px/1.45 var(--ui);min-height:42px;display:flex;align-items:center;padding:4px 0;overflow-wrap:anywhere}
 #savedNav{padding:8px 0 12px;border-bottom:1px solid var(--edge);margin-bottom:8px}
-#forget{color:#555;flex:none}
-.atPlace{scroll-margin-top:calc(var(--top) + 24px);background:#f1f1ee;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#forget{color:var(--muted);flex:none}
+.atPlace{scroll-margin-top:calc(var(--top) + 24px);background:var(--hover);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 @media screen{
- .airy .passage,.airy .broken p,.airy .pair>div{line-height:1.95}
+ .airy .passage,.airy .pair>div{line-height:1.95}
 }
 @media print{.notePin{display:none!important}.atPlace{background:transparent}}
 .backToReading{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
-.backToReading a{display:inline-flex;align-items:center;min-height:36px;font:500 14px/1.35 var(--ui);text-underline-offset:4px;text-decoration-color:#979797}
-.backToReading a:hover{text-decoration-color:#111}
+.backToReading a{display:inline-flex;align-items:center;min-height:36px;font:500 14px/1.35 var(--ui);text-underline-offset:4px;text-decoration-color:var(--line)}
+.backToReading a:hover{text-decoration-color:var(--ink)}
 .backToReading+.related{margin-top:0}
 @media (max-width:720px){.backToReading a{min-height:44px}}
 @media print{.backToReading{display:none}}
 .scanRef{display:inline;font:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;background:transparent;color:inherit}
-.compareLinks{font:14px/1.6 var(--ui);margin:2px 0 8px}
-.compareLinks .scanRef{max-width:100%;white-space:normal;text-align:left;padding:6px 0}
-@media print{.compareLinks{display:none}}
 #crossScan{padding:0;max-width:min(780px,96vw);overflow:hidden}
 #crossScan .dlgTitle{padding:8px 14px;margin:0;gap:10px}
 #crossTitle{font:600 16px/1.3 var(--ui)}
@@ -281,6 +294,14 @@ body:not(.withRefs) .parallelRef{display:none}
 .crossBody button{padding:0;cursor:zoom-in}
 .crossBody button[aria-pressed=true]{width:215%;cursor:zoom-out}
 
+#themeButton{white-space:nowrap}
+#themeButton .txt{min-width:4ch}
+@media(max-width:1020px){
+ #themeButton .txt,#aboutButton .txt,#searchButton .txt{display:none}
+}
+@media(max-width:379px){
+ #aboutButton{display:none}
+}
 </style>
 </head>
 <body>
@@ -290,6 +311,7 @@ body:not(.withRefs) .parallelRef{display:none}
 <button class="soft" id="aboutButton" aria-label="О переводе" title="О переводе" data-icon="info"><span class="txt">О переводе</span></button>
 <button class="soft" id="searchButton" title="Найти в переводе" aria-label="Найти в переводе" data-icon="search"><span class="txt">Найти</span></button>
 <button class="soft sq" id="size" title="Вид страницы" aria-label="Вид страницы">Аа</button>
+<button type="button" class="soft" id="themeButton" aria-label="Включить ночной режим" title="Включить ночной режим"></button>
 <button class="soft dark" id="compare" title="Сверить с рукописью" aria-label="Сверить с рукописью" data-icon="book"><span class="txt">Рукопись</span></button></div>
 <div class="bar"></div></header>
 <div id="shade"></div><nav class="menu" aria-label="Содержание" id="toc"></nav>
@@ -319,7 +341,7 @@ body:not(.withRefs) .parallelRef{display:none}
 <p><b>Черновой перевод · 2 495 отрывков · 3 183 скана.</b> В десяти файлах ОЛДП представлены часть Ветхого Завета, Киевская Псалтирь и четыре Евангелия. Других книг Нового Завета в этих файлах нет.</p>
 <p><b>Построчная сверка продолжается.</b> <span id="lineCoverage"></span> Этот показатель учитывает и страницы с неясными местами. Точность перевода в процентах не определена.</p>
 <p id="readingCoverage"></p>
-<p>В режиме «Для чтения» изменены порядок слов и границы предложений. Если предложение не удалось прочитать связно, откройте «Сохранившиеся слова». В пояснениях отдельно приведены замечания о переводе. За буквальным порядком слов и самой строкой обратитесь к подстрочнику.</p>
+<p>В режиме «Для чтения» изменены порядок слов и границы предложений. В местах пропусков видны сохранившиеся слова. Нажмите на […] или подчёркнутое слово, чтобы сверить его с рукописью и прочитать пояснение, если оно есть. За буквальным порядком слов и самой строкой обратитесь к подстрочнику.</p>
 <p>Для первого связного перевода просмотрены все 3 383 страницы. На 211 страницах нет перевода. Среди них листы с иллюстрациями, пустые страницы, оглавления, толкования и летописные записи. Ниже приведены показатели связного перевода.</p>
 <p>Страниц с полным или частичным переводом — <b>3 172</b>. Без пометок в тексте — <b>1 430 (45,08 %)</b>. С вопросами или словами рукописи в скобках, без пропусков — 1 534. С пропусками — 208. По этим данным нельзя оценить точность перевода.</p><p>Пропусков <b>[…]</b> — 352. Предварительных чтений — 36 680. Пометок со словами рукописи и буквенными числами без перевода — 382.</p>
 <details id="gaps"><summary>Страницы с пропусками (208)</summary><p>Номер ведёт к первому пропуску на странице соответствующего PDF.</p><div>Бытие · Том I, книга 1</div><div class="pageLinks"><a href="#gen1/3/3" aria-label="Бытие · Том I, книга 1, страница 3">3</a> <a href="#gen1/4/3" aria-label="Бытие · Том I, книга 1, страница 4">4</a> <a href="#gen1/6/1" aria-label="Бытие · Том I, книга 1, страница 6">6</a> <a href="#gen1/7/2" aria-label="Бытие · Том I, книга 1, страница 7">7</a> <a href="#gen1/8/3" aria-label="Бытие · Том I, книга 1, страница 8">8</a> <a href="#gen2/11/2" aria-label="Бытие · Том I, книга 1, страница 11">11</a> <a href="#gen2/12/5" aria-label="Бытие · Том I, книга 1, страница 12">12</a> <a href="#gen3/17/2" aria-label="Бытие · Том I, книга 1, страница 17">17</a> <a href="#gen4/18/5" aria-label="Бытие · Том I, книга 1, страница 18">18</a> <a href="#gen4/19/4" aria-label="Бытие · Том I, книга 1, страница 19">19</a> <a href="#gen5/20/2" aria-label="Бытие · Том I, книга 1, страница 20">20</a> <a href="#gen5/21/7" aria-label="Бытие · Том I, книга 1, страница 21">21</a> <a href="#gen8/26/10" aria-label="Бытие · Том I, книга 1, страница 26">26</a> <a href="#gen10/32/10" aria-label="Бытие · Том I, книга 1, страница 32">32</a> <a href="#gen10/33/4" aria-label="Бытие · Том I, книга 1, страница 33">33</a> <a href="#gen11/34/16" aria-label="Бытие · Том I, книга 1, страница 34">34</a> <a href="#gen12/36/7" aria-label="Бытие · Том I, книга 1, страница 36">36</a> <a href="#gen15/44/5" aria-label="Бытие · Том I, книга 1, страница 44">44</a> <a href="#gen16/49/19" aria-label="Бытие · Том I, книга 1, страница 49">49</a> <a href="#gen17/50/2" aria-label="Бытие · Том I, книга 1, страница 50">50</a> <a href="#gen21/84/2" aria-label="Бытие · Том I, книга 1, страница 84">84</a> <a href="#gen24/90/10" aria-label="Бытие · Том I, книга 1, страница 90">90</a> <a href="#gen28/97/5" aria-label="Бытие · Том I, книга 1, страница 97">97</a> <a href="#gen30/101/28" aria-label="Бытие · Том I, книга 1, страница 101">101</a> <a href="#gen33/107/14" aria-label="Бытие · Том I, книга 1, страница 107">107</a> <a href="#gen35/113/8" aria-label="Бытие · Том I, книга 1, страница 113">113</a> <a href="#gen37/118/13" aria-label="Бытие · Том I, книга 1, страница 118">118</a> <a href="#gen39/123/19" aria-label="Бытие · Том I, книга 1, страница 123">123</a> <a href="#gen40/125/10" aria-label="Бытие · Том I, книга 1, страница 125">125</a> <a href="#gen42/130/1" aria-label="Бытие · Том I, книга 1, страница 130">130</a> <a href="#gen43/131/14" aria-label="Бытие · Том I, книга 1, страница 131">131</a> <a href="#gen45/136/14" aria-label="Бытие · Том I, книга 1, страница 136">136</a> <a href="#gen46/137/16" aria-label="Бытие · Том I, книга 1, страница 137">137</a> <a href="#gen46/138/18" aria-label="Бытие · Том I, книга 1, страница 138">138</a> <a href="#gen50/145/16" aria-label="Бытие · Том I, книга 1, страница 145">145</a> <a href="#gen51/149/21" aria-label="Бытие · Том I, книга 1, страница 149">149</a> <a href="#gen53/153/5" aria-label="Бытие · Том I, книга 1, страница 153">153</a> <a href="#gen57/161/1" aria-label="Бытие · Том I, книга 1, страница 161">161</a> <a href="#gen61/168/3" aria-label="Бытие · Том I, книга 1, страница 168">168</a> <a href="#gen64/175/7" aria-label="Бытие · Том I, книга 1, страница 175">175</a> <a href="#gen69/185/15" aria-label="Бытие · Том I, книга 1, страница 185">185</a> <a href="#gen70/187/21" aria-label="Бытие · Том I, книга 1, страница 187">187</a> <a href="#gen74/195/29" aria-label="Бытие · Том I, книга 1, страница 195">195</a> <a href="#gen80/205/13" aria-label="Бытие · Том I, книга 1, страница 205">205</a> <a href="#gen82/211/14" aria-label="Бытие · Том I, книга 1, страница 211">211</a> <a href="#gen87/218/3" aria-label="Бытие · Том I, книга 1, страница 218">218</a> <a href="#gen91/223/17" aria-label="Бытие · Том I, книга 1, страница 223">223</a> <a href="#gen92/239/40" aria-label="Бытие · Том I, книга 1, страница 239">239</a> <a href="#gen92/240/21" aria-label="Бытие · Том I, книга 1, страница 240">240</a> <a href="#gen95/247/9" aria-label="Бытие · Том I, книга 1, страница 247">247</a> <a href="#gen99/253/6" aria-label="Бытие · Том I, книга 1, страница 253">253</a> <a href="#gen99/254/15" aria-label="Бытие · Том I, книга 1, страница 254">254</a> <a href="#gen103/260/9" aria-label="Бытие · Том I, книга 1, страница 260">260</a> <a href="#gen105/265/23" aria-label="Бытие · Том I, книга 1, страница 265">265</a> <a href="#gen107/269/20" aria-label="Бытие · Том I, книга 1, страница 269">269</a> <a href="#gen108/271/51" aria-label="Бытие · Том I, книга 1, страница 271">271</a> <a href="#gen110/273/21" aria-label="Бытие · Том I, книга 1, страница 273">273</a> <a href="#gen111/276/2" aria-label="Бытие · Том I, книга 1, страница 276">276</a> <a href="#gen113/281/22" aria-label="Бытие · Том I, книга 1, страница 281">281</a> <a href="#gen115/284/22" aria-label="Бытие · Том I, книга 1, страница 284">284</a> <a href="#gen118/291/20" aria-label="Бытие · Том I, книга 1, страница 291">291</a> <a href="#gen118/292/49" aria-label="Бытие · Том I, книга 1, страница 292">292</a> <a href="#gen120/297/7" aria-label="Бытие · Том I, книга 1, страница 297">297</a></div><div>Иов · Том I, книга 1</div><div class="pageLinks"><a href="#job1/226/13" aria-label="Иов · Том I, книга 1, страница 226">226</a></div><div>Бытие · Том I, книга 2</div><div class="pageLinks"><a href="#gen122/3/4" aria-label="Бытие · Том I, книга 2, страница 3">3</a> <a href="#gen126/11/22" aria-label="Бытие · Том I, книга 2, страница 11">11</a> <a href="#gen128/13/20" aria-label="Бытие · Том I, книга 2, страница 13">13</a></div><div>Исход · Том I, книга 2</div><div class="pageLinks"><a href="#ex1/51/32" aria-label="Исход · Том I, книга 2, страница 51">51</a> <a href="#ex3/53/1" aria-label="Исход · Том I, книга 2, страница 53">53</a> <a href="#ex6/60/54" aria-label="Исход · Том I, книга 2, страница 60">60</a> <a href="#ex10/70/2" aria-label="Исход · Том I, книга 2, страница 70">70</a> <a href="#ex12/73/1" aria-label="Исход · Том I, книга 2, страница 73">73</a> <a href="#ex12/74/11" aria-label="Исход · Том I, книга 2, страница 74">74</a> <a href="#ex13/75/1" aria-label="Исход · Том I, книга 2, страница 75">75</a> <a href="#ex13/76/1" aria-label="Исход · Том I, книга 2, страница 76">76</a> <a href="#ex14/77/1" aria-label="Исход · Том I, книга 2, страница 77">77</a> <a href="#ex14/78/16" aria-label="Исход · Том I, книга 2, страница 78">78</a> <a href="#ex14/79/32" aria-label="Исход · Том I, книга 2, страница 79">79</a> <a href="#ex15/80/1" aria-label="Исход · Том I, книга 2, страница 80">80</a> <a href="#ex16/81/42" aria-label="Исход · Том I, книга 2, страница 81">81</a> <a href="#ex16/82/26" aria-label="Исход · Том I, книга 2, страница 82">82</a> <a href="#ex17/83/33" aria-label="Исход · Том I, книга 2, страница 83">83</a> <a href="#ex19/87/45" aria-label="Исход · Том I, книга 2, страница 87">87</a> <a href="#ex20/90/4" aria-label="Исход · Том I, книга 2, страница 90">90</a> <a href="#ex20/91/35" aria-label="Исход · Том I, книга 2, страница 91">91</a> <a href="#ex22/94/9" aria-label="Исход · Том I, книга 2, страница 94">94</a> <a href="#ex24/97/20" aria-label="Исход · Том I, книга 2, страница 97">97</a> <a href="#ex26/101/21" aria-label="Исход · Том I, книга 2, страница 101">101</a> <a href="#ex27/103/1" aria-label="Исход · Том I, книга 2, страница 103">103</a> <a href="#ex35/114/5" aria-label="Исход · Том I, книга 2, страница 114">114</a> <a href="#ex43/125/47" aria-label="Исход · Том I, книга 2, страница 125">125</a> <a href="#ex45/127/7" aria-label="Исход · Том I, книга 2, страница 127">127</a> <a href="#ex47/128/38" aria-label="Исход · Том I, книга 2, страница 128">128</a> <a href="#ex49/130/28" aria-label="Исход · Том I, книга 2, страница 130">130</a> <a href="#ex50/131/54" aria-label="Исход · Том I, книга 2, страница 131">131</a> <a href="#ex54/135/21" aria-label="Исход · Том I, книга 2, страница 135">135</a> <a href="#ex55/136/14" aria-label="Исход · Том I, книга 2, страница 136">136</a> <a href="#ex57/137/1" aria-label="Исход · Том I, книга 2, страница 137">137</a> <a href="#ex57/138/10" aria-label="Исход · Том I, книга 2, страница 138">138</a> <a href="#ex58/139/22" aria-label="Исход · Том I, книга 2, страница 139">139</a> <a href="#ex60/140/5" aria-label="Исход · Том I, книга 2, страница 140">140</a> <a href="#ex61/141/16" aria-label="Исход · Том I, книга 2, страница 141">141</a> <a href="#ex61/142/9" aria-label="Исход · Том I, книга 2, страница 142">142</a> <a href="#ex62/143/6" aria-label="Исход · Том I, книга 2, страница 143">143</a> <a href="#ex62/144/8" aria-label="Исход · Том I, книга 2, страница 144">144</a> <a href="#ex63/145/44" aria-label="Исход · Том I, книга 2, страница 145">145</a> <a href="#ex64/146/14" aria-label="Исход · Том I, книга 2, страница 146">146</a> <a href="#ex66/148/15" aria-label="Исход · Том I, книга 2, страница 148">148</a> <a href="#ex69/151/3" aria-label="Исход · Том I, книга 2, страница 151">151</a> <a href="#ex70/152/16" aria-label="Исход · Том I, книга 2, страница 152">152</a> <a href="#ex72/154/2" aria-label="Исход · Том I, книга 2, страница 154">154</a> <a href="#ex74/155/20" aria-label="Исход · Том I, книга 2, страница 155">155</a> <a href="#ex76/157/9" aria-label="Исход · Том I, книга 2, страница 157">157</a> <a href="#ex77/158/36" aria-label="Исход · Том I, книга 2, страница 158">158</a> <a href="#ex77/159/7" aria-label="Исход · Том I, книга 2, страница 159">159</a> <a href="#ex78/160/17" aria-label="Исход · Том I, книга 2, страница 160">160</a> <a href="#ex79/161/1" aria-label="Исход · Том I, книга 2, страница 161">161</a> <a href="#ex80/163/2" aria-label="Исход · Том I, книга 2, страница 163">163</a> <a href="#ex89/171/17" aria-label="Исход · Том I, книга 2, страница 171">171</a> <a href="#ex90/172/39" aria-label="Исход · Том I, книга 2, страница 172">172</a> <a href="#ex91/173/36" aria-label="Исход · Том I, книга 2, страница 173">173</a> <a href="#ex94/177/31" aria-label="Исход · Том I, книга 2, страница 177">177</a> <a href="#ex98/181/21" aria-label="Исход · Том I, книга 2, страница 181">181</a> <a href="#ex100/183/37" aria-label="Исход · Том I, книга 2, страница 183">183</a> <a href="#ex100/184/62" aria-label="Исход · Том I, книга 2, страница 184">184</a> <a href="#ex103/188/15" aria-label="Исход · Том I, книга 2, страница 188">188</a> <a href="#ex105/189/35" aria-label="Исход · Том I, книга 2, страница 189">189</a> <a href="#ex107/192/33" aria-label="Исход · Том I, книга 2, страница 192">192</a></div><div>Левит · Том I, книга 2</div><div class="pageLinks"><a href="#lev3/196/1" aria-label="Левит · Том I, книга 2, страница 196">196</a> <a href="#lev5/198/40" aria-label="Левит · Том I, книга 2, страница 198">198</a> <a href="#lev6/200/49" aria-label="Левит · Том I, книга 2, страница 200">200</a> <a href="#lev7/201/47" aria-label="Левит · Том I, книга 2, страница 201">201</a> <a href="#lev10/202/7" aria-label="Левит · Том I, книга 2, страница 202">202</a> <a href="#lev12/205/2" aria-label="Левит · Том I, книга 2, страница 205">205</a> <a href="#lev14/206/3" aria-label="Левит · Том I, книга 2, страница 206">206</a> <a href="#lev16/207/24" aria-label="Левит · Том I, книга 2, страница 207">207</a> <a href="#lev16/208/32" aria-label="Левит · Том I, книга 2, страница 208">208</a> <a href="#lev17/209/8" aria-label="Левит · Том I, книга 2, страница 209">209</a> <a href="#lev22/215/7" aria-label="Левит · Том I, книга 2, страница 215">215</a> <a href="#lev24/216/36" aria-label="Левит · Том I, книга 2, страница 216">216</a> <a href="#lev25/217/48" aria-label="Левит · Том I, книга 2, страница 217">217</a> <a href="#lev28/219/32" aria-label="Левит · Том I, книга 2, страница 219">219</a> <a href="#lev31/221/70" aria-label="Левит · Том I, книга 2, страница 221">221</a> <a href="#lev31/222/13" aria-label="Левит · Том I, книга 2, страница 222">222</a> <a href="#lev34/225/24" aria-label="Левит · Том I, книга 2, страница 225">225</a> <a href="#lev35/226/24" aria-label="Левит · Том I, книга 2, страница 226">226</a> <a href="#lev39/229/3" aria-label="Левит · Том I, книга 2, страница 229">229</a> <a href="#lev45/235/29" aria-label="Левит · Том I, книга 2, страница 235">235</a> <a href="#lev49/241/4" aria-label="Левит · Том I, книга 2, страница 241">241</a> <a href="#lev61/251/17" aria-label="Левит · Том I, книга 2, страница 251">251</a> <a href="#lev68/257/24" aria-label="Левит · Том I, книга 2, страница 257">257</a> <a href="#lev70/259/19" aria-label="Левит · Том I, книга 2, страница 259">259</a> <a href="#lev75/264/15" aria-label="Левит · Том I, книга 2, страница 264">264</a> <a href="#lev75/265/32" aria-label="Левит · Том I, книга 2, страница 265">265</a> <a href="#lev76/266/14" aria-label="Левит · Том I, книга 2, страница 266">266</a> <a href="#lev82/273/2" aria-label="Левит · Том I, книга 2, страница 273">273</a> <a href="#lev86/277/11" aria-label="Левит · Том I, книга 2, страница 277">277</a> <a href="#lev89/278/2" aria-label="Левит · Том I, книга 2, страница 278">278</a> <a href="#lev91/280/26" aria-label="Левит · Том I, книга 2, страница 280">280</a> <a href="#lev92/281/32" aria-label="Левит · Том I, книга 2, страница 281">281</a> <a href="#lev93/282/13" aria-label="Левит · Том I, книга 2, страница 282">282</a> <a href="#lev95/284/47" aria-label="Левит · Том I, книга 2, страница 284">284</a> <a href="#lev99/288/20" aria-label="Левит · Том I, книга 2, страница 288">288</a></div><div>Числа · Том II, книга 1</div><div class="pageLinks"><a href="#num17/15/4" aria-label="Числа · Том II, книга 1, страница 15">15</a> <a href="#num40/33/13" aria-label="Числа · Том II, книга 1, страница 33">33</a> <a href="#num41/35/23" aria-label="Числа · Том II, книга 1, страница 35">35</a> <a href="#num52/46/1" aria-label="Числа · Том II, книга 1, страница 46">46</a> <a href="#num58/51/9" aria-label="Числа · Том II, книга 1, страница 51">51</a> <a href="#num82/77/31" aria-label="Числа · Том II, книга 1, страница 77">77</a> <a href="#num85/79/4" aria-label="Числа · Том II, книга 1, страница 79">79</a> <a href="#num91/85/1" aria-label="Числа · Том II, книга 1, страница 85">85</a> <a href="#num91/86/47" aria-label="Числа · Том II, книга 1, страница 86">86</a> <a href="#num94/90/31" aria-label="Числа · Том II, книга 1, страница 90">90</a> <a href="#num95/91/76" aria-label="Числа · Том II, книга 1, страница 91">91</a> <a href="#num105/103/15" aria-label="Числа · Том II, книга 1, страница 103">103</a> <a href="#num107/105/37" aria-label="Числа · Том II, книга 1, страница 105">105</a> <a href="#num108/106/8" aria-label="Числа · Том II, книга 1, страница 106">106</a> <a href="#num111/110/8" aria-label="Числа · Том II, книга 1, страница 110">110</a> <a href="#num114/113/21" aria-label="Числа · Том II, книга 1, страница 113">113</a></div><div>Исус Навгин · Том II, книга 2</div><div class="pageLinks"><a href="#josh14/38/2" aria-label="Исус Навгин · Том II, книга 2, страница 38">38</a> <a href="#josh55/79/1" aria-label="Исус Навгин · Том II, книга 2, страница 79">79</a> <a href="#josh76/99/1" aria-label="Исус Навгин · Том II, книга 2, страница 99">99</a> <a href="#josh109/132/3" aria-label="Исус Навгин · Том II, книга 2, страница 132">132</a> <a href="#josh111/135/3" aria-label="Исус Навгин · Том II, книга 2, страница 135">135</a> <a href="#josh115/139/3" aria-label="Исус Навгин · Том II, книга 2, страница 139">139</a> <a href="#josh116/140/1" aria-label="Исус Навгин · Том II, книга 2, страница 140">140</a> <a href="#josh126/150/10" aria-label="Исус Навгин · Том II, книга 2, страница 150">150</a></div><div>Судьи · Том II, книга 2</div><div class="pageLinks"><a href="#judg42/200/1" aria-label="Судьи · Том II, книга 2, страница 200">200</a> <a href="#judg43/201/1" aria-label="Судьи · Том II, книга 2, страница 201">201</a> <a href="#judg69/228/2" aria-label="Судьи · Том II, книга 2, страница 228">228</a> <a href="#judg155/314/1" aria-label="Судьи · Том II, книга 2, страница 314">314</a> <a href="#judg156/315/1" aria-label="Судьи · Том II, книга 2, страница 315">315</a></div><div>Четыре царства · Том III</div><div class="pageLinks"><a href="#king119/24/7" aria-label="Четыре царства · Том III, страница 24">24</a> <a href="#king140/49/1" aria-label="Четыре царства · Том III, страница 49">49</a> <a href="#king140/50/1" aria-label="Четыре царства · Том III, страница 50">50</a> <a href="#king140/51/1" aria-label="Четыре царства · Том III, страница 51">51</a> <a href="#king158/71/1" aria-label="Четыре царства · Том III, страница 71">71</a> <a href="#king158/72/1" aria-label="Четыре царства · Том III, страница 72">72</a> <a href="#king166/81/2" aria-label="Четыре царства · Том III, страница 81">81</a> <a href="#king167/82/1" aria-label="Четыре царства · Том III, страница 82">82</a> <a href="#king170/85/1" aria-label="Четыре царства · Том III, страница 85">85</a> <a href="#king172/86/1" aria-label="Четыре царства · Том III, страница 86">86</a> <a href="#king1125/147/2" aria-label="Четыре царства · Том III, страница 147">147</a></div><div>Царство второе · Том III</div><div class="pageLinks"><a href="#king211/169/1" aria-label="Царство второе · Том III, страница 169">169</a> <a href="#king285/245/1" aria-label="Царство второе · Том III, страница 245">245</a></div><div>Царство третье · Том III</div><div class="pageLinks"><a href="#king375/411/2" aria-label="Царство третье · Том III, страница 411">411</a></div><div>Даниил · Том IV, книга 2</div><div class="pageLinks"><a href="#dan58/159/1" aria-label="Даниил · Том IV, книга 2, страница 159">159</a></div><div>Киевская Псалтирь</div><div class="pageLinks"><a href="#ps72/198/1" aria-label="Киевская Псалтирь, страница 198">198</a></div></details>
@@ -358,6 +380,8 @@ const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAl
 const sections=JSON.parse($('#texts-data').textContent), scans=JSON.parse($('#images-data').textContent);
 for (const im of Object.values(scans)) im.src=new URL(im.src,document.baseURI).href;
 const symbols={
+ moon:'M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5',
  menu:'M3 5h18M3 12h18M3 19h12',info:'M12 11v6M12 7v.4M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
  book:'M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',search:'M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15.5 15.5l5.5 5.5',close:'M5 5l14 14M5 19L19 5',
  left:'M20 12H4m7-7-7 7 7 7',right:'M4 12h16m-7-7 7 7-7 7',down:'M5 9l7 7 7-7',minus:'M5 12h14',plus:'M5 12h14m-7-7v14',expand:'M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7',
@@ -373,7 +397,19 @@ const body=document.body, texts=$('#texts'),toc=$('#toc'),panel=$('#panel'),orig
 let idx=0,leaf=0,ratio=1,openSource=false;
 let fontsize=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--font'));
 function writePref(name,val){try{localStorage.setItem('oldp1-'+name,String(val))}catch{}}
-function readPref(name){try{return localStorage.getItem('oldp1-'+name)}catch{return null}}
+const themeButton=$('#themeButton');
+function showThemeAction(){
+ const night=document.documentElement.dataset.theme==='night';
+ themeButton.title=night?'Включить дневной режим':'Включить ночной режим';
+ themeButton.setAttribute('aria-label',themeButton.title);
+ themeButton.innerHTML=icon(night?'sun':'moon',20)+'<span class="txt">'+(night?'День':'Ночь')+'</span>';
+}
+themeButton.onclick=()=>{
+ setTheme(document.documentElement.dataset.theme!=='night');
+ writePref('theme',document.documentElement.dataset.theme);
+ showThemeAction();
+};
+showThemeAction();
 function sizeBy(n){fontsize=Math.max(17,Math.min(34,fontsize+n));document.documentElement.style.setProperty('--font',fontsize+'px');$('#fontValue').textContent=fontsize;$('#smaller').disabled=fontsize===17;$('#bigger').disabled=fontsize===34;progress()}
 function mono(value){body.classList.toggle('mono',value);$('#mono').checked=value}
 function drawMenu(){
@@ -400,7 +436,6 @@ function fragment(s,crop,opening=false){
 }
 const study=JSON.parse($('#study-data').textContent);
 const transcribed=(s,part,j)=>study.transcriptions.parts[s.key+'/'+part.n+'/'+j];
-const showInline=(s,part,j)=>transcribed(s,part,j)?.every(Boolean);
 function searchableParagraph(s,part,j){
  const readings=transcribed(s,part,j);
  let n=0;
@@ -420,16 +455,13 @@ function makeArticle(s,i){
    carry=!/[.?!]»?$|»\.$|\]$/.test(txt);
    const guide=part.guides?.[j];
    const para='<p class="'+(last?'continued ':'')+(carry?'carry':'')+'">'+readingParagraph(s,part,j)+'</p>';
-   if(guide){
-    const [broken,note]=guide,[first,end]=part.align[j];
+   // Пояснение к обрыву фразы доступно при сверке со сканом.
+   if(guide&&!guide[0]){
+    const [,note]=guide,[first,end]=part.align[j];
     const address='<a class="sourceLine" href="#lines/'+s.k+'/'+part.n+'/'+first+'">С. '+part.n+' · '+(end===first?'строка '+first:'строки '+first+'–'+end)+'</a>';
-    if(broken&&!showInline(s,part,j)){
-     markup+='<div class="broken"><details class="remains"><summary><b>'+(txt.includes('[…]')?'[…] Разрыв текста':(txt.includes('д сот')||txt.includes('«д» сотен'))?'Число неясно':'Смысл неясен')+'</b> <span>'+esc(note)+'</span><small>'+(txt.includes('[…]')?'Сохранившиеся слова':'Посмотреть фразу')+'</small></summary>'+para+address+linkedNote(note,s.k,true)+'</details></div>';
-    }else{
-     const id='note-'+s.key+'-'+part.n+'-'+j;
-     const pin='<button class="notePin" type="button" aria-expanded="false" aria-controls="'+id+'" aria-label="Пояснение к переводу, с. '+part.n+', строка '+first+'" title="Пояснение к переводу">'+icon('info',17)+'</button>';
-     markup+=para.slice(0,-4)+'&#8288;'+pin+'</p><div class="gloss" hidden id="'+id+'"><div>'+linkedNote(note,s.k)+'</div>'+address+'</div>';
-    }
+    const id='note-'+s.key+'-'+part.n+'-'+j;
+    const pin='<button class="notePin" type="button" aria-expanded="false" aria-controls="'+id+'" aria-label="Пояснение к переводу, с. '+part.n+', строка '+first+'" title="Пояснение к переводу">'+icon('info',17)+'</button>';
+    markup+=para.slice(0,-4)+'&#8288;'+pin+'</p><div class="gloss" hidden id="'+id+'"><div>'+linkedNote(note,s.k)+'</div>'+address+'</div>';
    }else markup+=para;
   }
   markup+='</div>';
@@ -641,44 +673,28 @@ function readingTools(s,ps){
  return modeBar(false,first?lineURL(first,part.align?.[0][0]):null)+
  (checked.length?'<div class="checkStatus"><strong>'+range+' · '+stage+'</strong> <span title="Страницы с библейским текстом, включая пропуски">'+lineN(recent.length?study.review.count:study.count)+' / '+lineN(inter.total)+' стр.</span></div>'+
  '<div class="keyNotes"><span class="unclear">Пунктир</span> — сомнение. <u>Слово</u>* — возможная расшифровка или версия перевода. '+(hasLetters?'<u>⟨Слово⟩</u>* — предположительное чтение букв без перевода. ':'')+'[…] — пропуск. Нажмите на слово для сверки со сканом или на ⓘ для пояснения.</div>'+
- '<div class="viewSwitches"><label><input type="checkbox" id="rowRefs" '+(body.classList.contains('withRefs')?'checked':'')+'>Ссылки на строки</label>'+
- (s.parts.some(t=>Object.entries(t.guides||{}).some(([j,g])=>g[0]&&!showInline(s,t,j)))?'<label><input type="checkbox" id="expandLoss" '+(body.classList.contains('withFragments')?'checked':'')+'>Раскрыть фрагменты</label>':'')+'</div>':
+ '<div class="viewSwitches"><label><input type="checkbox" id="rowRefs" '+(body.classList.contains('withRefs')?'checked':'')+'>Ссылки на строки</label></div>':
  '<div class="keyNotes"><strong>Предварительный перевод.</strong> Повторная сверка этого отрывка ещё впереди. '+
  (ps.length?'Подстрочник доступен для с. '+first.n+(ps.length>1?'–'+ps.at(-1).n:'')+'.':'Доступен скан рукописи.')+'</div>');
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-pending]'))present('#pending')});
-function revealParagraph(el){
- const box=el.closest('.remains');
- if(box)box.open=true;
-}
-function setFragments(state){
- body.classList.toggle('withFragments',state);
- all('details.remains').forEach(d=>d.open=state);
-}
 body.classList.toggle('withRefs',readPref('refs')==='true');
-setFragments(readPref('fragments')==='true');
 document.addEventListener('change',e=>{
  if(e.target.id==='rowRefs'){
   body.classList.toggle('withRefs',e.target.checked);writePref('refs',e.target.checked);progress();
  }
- if(e.target.id==='expandLoss'){
-  setFragments(e.target.checked);writePref('fragments',e.target.checked);progress();
- }
 });
-const printOpened=[];
-window.addEventListener('beforeprint',()=>{for(const el of all('details.remains:not([open])')){printOpened.push(el);el.open=true}});
-window.addEventListener('afterprint',()=>{while(printOpened.length)printOpened.pop().open=false});
 function showEvidence(el){
  if(!openSource||!el.dataset.from)return;
  const p=inter.pages[pagesById.get(sections[idx].k+'/'+leaf)];
  const a=Number(el.dataset.from),b=Number(el.dataset.to),rows=p.lines.slice(a-1,b);
  const panel=$('#evidence'),im=scans[p.k+'-'+p.n],mark=$('#markLine');
  panel.hidden=mark.hidden=false;
- const guide=sections[idx].parts.find(t=>t.n===leaf)?.guides?.[el.dataset.paragraph]?.[1];
+ const [interrupted,guide]=sections[idx].parts.find(t=>t.n===leaf)?.guides?.[el.dataset.paragraph]||[];
  panel.innerHTML='<div><b>'+(el.dataset.letters?'Расшифровка под вопросом. Значение не установлено':el.textContent==='[…]'?'Пропуск':el.dataset.alt?'Вариант чтения или перевода':'Спорное чтение')+'</b> · <a href="'+lineURL(p,a)+'">С. '+leaf+', '+(a===b?'строка '+a:'строки '+a+'–'+b)+' →</a></div>'+
  '<p class="hand">'+rows.map(r=>markedReading(r[2])).join('<br>')+'</p>'+
  rows.map((_,i)=>marginMarkup(p,a+i)).join('')+
- (guide&&el.dataset.alt?'<p class="variantNote"><b>К переводу фразы</b> · '+linkedNote(guide,p.k)+'</p>':'')+
+ (guide&&(interrupted||el.dataset.alt||el.textContent==='[…]')?'<p class="variantNote"><b>К переводу фразы</b> · '+linkedNote(guide,p.k)+'</p>':'')+
  [...new Set(rows.map(r=>r[4]))].map(t=>'<p>'+linkedNote(t,p.k)+'</p>').join('');
  if(el.dataset.next){
   const next=inter.pages[pagesById.get(p.k+'/'+(p.n+1))],row=next.lines[0];
@@ -830,14 +846,13 @@ document.addEventListener('click',e=>{
  if(!note.hidden&&note.getBoundingClientRect().bottom>innerHeight-8)pin.scrollIntoView({block:'center'});
  progress();
 });
-function linkedNote(note,k,linksOnly=false){
- const links=new Map();
+function linkedNote(note,k){
  // Без явной ссылки на скан принимаем только страницу с номером строки.
  // Не подставляем текущую книгу в пояснения, где упомянут другой том или книга.
  const mentionsBook=/(?:[Кк]ниг[аеуи]|[Кк]н\.|[Тт]ом[ае]? (?:[IVX]+|\d+)|[Тт]\. (?:[IVX]+|\d+)|[Чч]етвероевангел|[Пп]салтир)/u.test(note);
  // «Скан с. 132, строка 12, и с. 186, строка 14» даёт две отдельные ссылки.
  const ref=/(?:[Сс]кан |[Нн]а скане |[Вв] томе ([IVX]+), книге (\d+),? (?:на (?:скане )?)?|(Четвероевангелие, часть \d+), |[Вв] (?:Киевской )?(Псалтири)(?: ОЛДП)?,? (?:на (?:скане )?)?|(^|[\s(«])(?=[Сс]\. \d+, строк[аи] \d))([Сс]\. (\d+))/gu;
- const text=esc(note).replace(ref,(label,volume,book,gospel,psalter,local,pageLabel,n)=>{
+ return esc(note).replace(ref,(label,volume,book,gospel,psalter,local,pageLabel,n)=>{
   if(local!==undefined&&mentionsBook)return label;
   const source=gospel||(psalter?'Киевская Псалтирь':volume?'Том '+volume+', книга '+book:null);
   const id=source?Object.keys(titles).find(i=>titles[i]===source):k;
@@ -845,12 +860,9 @@ function linkedNote(note,k,linksOnly=false){
   if(!id||!scans[key])return label;
   const title=esc(titles[id])+' · с. '+n;
   const link='<button class="scanRef" type="button" aria-label="Сравнить со сканом. '+title+'" data-cross="'+key+'">';
-  if(linksOnly)links.set(key,link+title+'</button>');
   const page=source||local!==undefined?pageLabel:label;
   return label.slice(0,-page.length)+link+page+'</button>';
  });
- // Не вкладываем кнопку скана в управляющий раскрытием фразы summary.
- return linksOnly?(links.size?'<div class="compareLinks">Сравнить со сканом · '+[...links.values()].join(' · ')+'</div>':''):text;
 }
 const crossPane=$('#crossScan .crossBody'), crossButton=crossPane.querySelector('button');
 function setCrossZoom(large){
@@ -914,11 +926,9 @@ function draw(i,n=0,marker=0){
   const at=typeof marker==='string'?block?.querySelectorAll('p')[Number(marker.slice(1))-1]:null;
   const spot=block?.querySelectorAll('.gap')[marker-1];
   if(at){
-   revealParagraph(at);
    at.classList.add('atPlace');
    at.scrollIntoView({block:'start'});
   }else if(spot){
-   revealParagraph(spot);
    spot.classList.add('selected');
    if(!mobile()){showScan(leaf);showEvidence(spot)}
    spot.scrollIntoView({block:'center'});
@@ -1011,7 +1021,7 @@ function find(){
    if(pos===-1)continue;
    cnt++;const el=document.createElement('button');el.className='result';
    el.innerHTML='<small>'+s.book+' · '+s.name+' · с. '+part.n+'</small><span>'+(pos>44?'…':'')+esc(text.slice(Math.max(0,pos-44),pos))+'<mark>'+esc(text.slice(pos,pos+q.length))+'</mark>'+esc(text.slice(pos+q.length,pos+q.length+65))+(pos+q.length+65<text.length?'…':'')+'</span>';
-   el.onclick=()=>{$('#search').close();go('#'+s.key+'/'+part.n);setTimeout(()=>{const p=Array.from(articles[i].querySelector('[data-n="'+part.n+'"]').querySelectorAll('p')).find(p=>clean(p.textContent).includes(q));if(p){revealParagraph(p);p.scrollIntoView({block:'center'});p.animate([{background:'#f4e4b4'},{background:'transparent'}],{duration:2800})}},70)};
+   el.onclick=()=>{$('#search').close();go('#'+s.key+'/'+part.n);setTimeout(()=>{const p=Array.from(articles[i].querySelector('[data-n="'+part.n+'"]').querySelectorAll('p')).find(p=>clean(p.textContent).includes(q));if(p){p.scrollIntoView({block:'center'});p.animate([{background:'var(--highlight)'},{background:'transparent'}],{duration:2800})}},70)};
    $('#found').append(el);
   }
  }
